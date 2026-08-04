@@ -63,7 +63,7 @@ Skill 不会立刻出图，而会先引导你补齐资料。准备这些内容�
 把下面这句话发给支持 Agent Skills 的 Codex 或其他 AI Agent：
 
 ```text
-请安装这个 Skill：<YOUR_REPOSITORY_URL>
+请安装这个 Skill：https://github.com/tiansuiwan611-stack/morse-architecture-analysis-diagrams
 ```
 
 也可以手动安装。
@@ -71,7 +71,7 @@ Skill 不会立刻出图，而会先引导你补齐资料。准备这些内容�
 Windows PowerShell：
 
 ```powershell
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/tiansuiwan611-stack/morse-architecture-analysis-diagrams.git
 Set-Location .\morse-architecture-analysis-diagrams
 .\scripts\install.ps1
 ```
@@ -79,7 +79,7 @@ Set-Location .\morse-architecture-analysis-diagrams
 macOS / Linux：
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/tiansuiwan611-stack/morse-architecture-analysis-diagrams.git
 cd morse-architecture-analysis-diagrams
 ./scripts/install.sh
 ```
