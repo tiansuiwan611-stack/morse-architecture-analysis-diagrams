@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Keep repository examples; exclude user-generated project output.
+最终成果/
+项目文件/
+.agent/
