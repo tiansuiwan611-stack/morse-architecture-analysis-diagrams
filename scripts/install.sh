@@ -10,8 +10,6 @@ for item in SKILL.md CLAUDE.md agents references scripts; do
   cp -R "$SOURCE_ROOT/$item" "$DESTINATION/"
 done
 rm -f "$DESTINATION/scripts/install.ps1" "$DESTINATION/scripts/install.sh"
-echo "Installed to $DESTINATION"
-
 required_resources=(
   "SKILL.md"
   "CLAUDE.md"
@@ -40,3 +38,4 @@ elif command -v python >/dev/null 2>&1; then
     exit 1
   }
 fi
+echo "Installed and validated at $DESTINATION"

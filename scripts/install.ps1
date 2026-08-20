@@ -18,8 +18,6 @@ Get-ChildItem -LiteralPath $sourceRoot -Force | Where-Object {
     $_.Name -notin @('.git', '.github', 'tests', 'examples', 'README.md', 'LICENSE', '.gitignore')
 } | Copy-Item -Destination $destination -Recurse -Force
 
-Write-Host "Installed to $destination"
-
 $requiredResources = @(
     'SKILL.md',
     'CLAUDE.md',
@@ -46,3 +44,4 @@ if ($python) {
         throw "Skill installation validation failed under $destination"
     }
 }
+Write-Host "Installed and validated at $destination"
