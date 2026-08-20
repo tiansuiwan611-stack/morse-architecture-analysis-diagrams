@@ -9,6 +9,18 @@ Build project-specific architectural analysis-diagram prompts from persistent pr
 
 The skill is self-contained. Use only the catalog, mother prompts, and preview images under `references/prompt-library/`; never look for a workspace prompt library or another local prompt source.
 
+## Resolve bundled resources before using the workflow
+
+Treat the directory containing this `SKILL.md` as `SKILL_ROOT`. Resolve every relative reference in this file from `SKILL_ROOT`, never from the project root, the current working directory, or a user's project files.
+
+Before initializing or routing any project, verify these bundled paths under `SKILL_ROOT`:
+
+- `references/prompt-library/catalog.psv`
+- `references/prompt-library/mothers/`
+- `references/prompt-library/preview_images/`
+
+If any required path is missing, stop and report the exact resolved `SKILL_ROOT` and the missing paths as an incomplete Skill installation. Do not substitute a project-level `references/` directory or treat project files such as CT01/CT02/SF02/SF03 as the bundled mother library.
+
 ## 首次使用：先收资料，不生成
 
 若用户第一次调用本 Skill，且当前对话和项目目录中没有可读取的项目材料，立即发送下列引导，并等待用户上传；不要初始化空项目、检索母版或生成图像：

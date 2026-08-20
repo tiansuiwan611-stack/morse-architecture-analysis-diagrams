@@ -42,6 +42,14 @@ class SkillContractTests(unittest.TestCase):
         for phrase in ("首次使用：先收资料，不生成", "任务书／设计要求（必需）", "场地区位图、卫星图、总图或红线范围", "不要初始化空项目、检索母版或生成图像"):
             self.assertIn(phrase, skill)
 
+    def test_bundled_resources_resolve_from_skill_root(self) -> None:
+        skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        validator = (ROOT / "scripts" / "quick_validate.py").read_text(encoding="utf-8")
+        self.assertIn("SKILL_ROOT", skill)
+        self.assertIn("Do not substitute a project-level", skill)
+        self.assertIn("Skill bundle incomplete", validator)
+        self.assertIn('delimiter="|"', validator)
+
     def test_reverse_workflow_preserves_visual_fidelity(self) -> None:
         workflow = (ROOT / "references" / "reverse-workflow.md").read_text(encoding="utf-8")
         for phrase in ("1:1 graphic effect", "information density", "relative scale", "bilingual text treatment", "directly copyable into the image model"):

@@ -19,3 +19,30 @@ Get-ChildItem -LiteralPath $sourceRoot -Force | Where-Object {
 } | Copy-Item -Destination $destination -Recurse -Force
 
 Write-Host "Installed to $destination"
+
+$requiredResources = @(
+    'SKILL.md',
+    'CLAUDE.md',
+    'agents\openai.yaml',
+    'references\project-workflow.md',
+    'references\reverse-workflow.md',
+    'references\visual-master.md',
+    'references\prompt-library\catalog.psv',
+    'references\prompt-library\mothers',
+    'references\prompt-library\preview_images'
+)
+$missingResources = @($requiredResources | Where-Object {
+    -not (Test-Path -LiteralPath (Join-Path $destination $_))
+})
+if ($missingResources.Count -gt 0) {
+    throw "Skill installation incomplete. Missing bundled resources under $destination : $($missingResources -join ', ')"
+}
+$python = Get-Command python.exe -CommandType Application -All -ErrorAction SilentlyContinue |
+    Where-Object { $_.Source -and (Test-Path -LiteralPath $_.Source -PathType Leaf) } |
+    Select-Object -First 1
+if ($python) {
+    & $python.Source (Join-Path $destination 'scripts\quick_validate.py')
+    if ($LASTEXITCODE -ne 0) {
+        throw "Skill installation validation failed under $destination"
+    }
+}
