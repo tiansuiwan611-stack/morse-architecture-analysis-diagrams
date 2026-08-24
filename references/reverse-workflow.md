@@ -8,7 +8,7 @@ Place or preserve the source image under `项目文件/04_生成参考图/`. Add
 
 ## 2. Extract structure before wording
 
-Inspect and record the diagram purpose, ratio, composition, visual centre, reading order, layers, drawing/model language, annotation grammar, palette roles, negative constraints, information density, whitespace ratio, element count, relative scale, relative position, bilingual text treatment, and the complete set of small icons, callouts, arrows, legends and connectors. The candidate must reproduce the reference image's graphic effect as closely as possible, not merely summarize its style. Separate transferable structure from source-project facts and uncertain details.
+Inspect and record the diagram purpose, ratio, composition, visual centre, reading order, layers, drawing/model language, annotation grammar, palette roles, and negative constraints. Separate transferable structure from source-project facts and uncertain details.
 
 ## 3. Derive a typed variable contract
 
@@ -18,7 +18,7 @@ Keep composition, hierarchy, line language, diagram grammar, palette roles and a
 - Repeated callouts are a typed list (`analysis.evidence_items`, `diagram.annotation_items`, `diagram.relationship_items`, or `analysis.scenario_items`); every item has a short label, target, graphic role and evidence/source.
 - Titles, bilingual labels, dates, places and quantities are separate scalar/object fields only when genuinely variable. Every reusable mother exposes `visual.palette` and `visual.typography`, but they may change only literal colors and text styling within the fixed visual roles.
 - Never make ratio, composition, visual anchors, palette roles, annotation grammar or negative constraints into variables.
-- Missing project evidence never licenses invented facts. Preserve the reference image's visual layer and graphic role; bind its project-specific content to a variable, use a clearly labelled hypothesis, or leave the content slot empty while keeping the layer's position and density. Do not silently delete a key visual layer merely because its project content is unknown.
+- Missing evidence causes an omitted layer or a clearly labelled hypothesis, never a plausible fabrication.
 
 ## 4. Create a candidate
 
@@ -66,15 +66,7 @@ variable_policy:
 ## 审核规则
 ```
 
-The complete mother prompt must name the same `{{variables}}` declared in YAML and be directly reusable after binding them. It must be a natural-language image-generation prompt, not a keyword list or a summary. It must explicitly preserve the reference's ratio, 1:1 graphic effect, information density, whitespace ratio, element count, relative scale and placement, bilingual text treatment, label hierarchy, small graphic details, connection logic and negative constraints. It must instruct the model to stop for missing required evidence. Do not copy source-project facts into fixed structure.
-
-Before saving the candidate, run this visual-fidelity checklist:
-
-- Can every major and minor graphic element in the reference be located in the candidate prompt?
-- Are the visual centre, margins, whitespace, scale relationships and information density stated?
-- Are label count, language, hierarchy, placement, arrows, legends and connector grammar stated?
-- Is the result directly copyable into the image model without another interpretation step?
-- Are uncertain facts separated from fixed visual structure without deleting the corresponding visual layer?
+The complete mother prompt must name the same `{{variables}}` declared in YAML and be directly reusable after binding them. It must instruct the model to stop for missing required evidence. Do not copy source-project facts into fixed structure.
 
 ## 5. Check for duplication
 

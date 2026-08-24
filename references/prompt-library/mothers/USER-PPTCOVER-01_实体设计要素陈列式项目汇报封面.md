@@ -10,8 +10,9 @@ tags:
 provenance: user
 status: official
 source:
+  origin: "user"
   reference_images:
-    - "archive/reference_images/实体要素陈列式PPT封面参考.png"
+    - preview_images/实体要素陈列式PPT封面参考.png
 output:
   type: "项目汇报PPT首页图"
   ratio: "16:9"
