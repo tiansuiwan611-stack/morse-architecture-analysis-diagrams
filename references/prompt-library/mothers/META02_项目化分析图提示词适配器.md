@@ -9,10 +9,9 @@ tags:
 provenance: builtin
 status: official
 source:
-  legacy_docx: "archive/建筑分析图提示词库-摩斯建筑AI.docx"
-  legacy_txt: "archive/generated_prompts/META02_项目化分析图提示词适配器.txt"
+  origin: "builtin"
   reference_images:
-  - preview_images/META02_项目化分析图提示词适配器_preview_01.png
+    - preview_images/META02_项目化分析图提示词适配器_preview_01.png
 output:
   type: "项目化分析图提示词适配器"
   ratio: "按提示词原文"

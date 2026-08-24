@@ -1,4 +1,4 @@
 interface:
   display_name: "摩斯建筑分析图 Skill"
-  short_description: "收集项目资料，严格调用母版生成可追溯分析图"
-  default_prompt: "使用 $morse-architecture-analysis-diagrams：先引导我上传任务书、场地资料和参考图，再判断可生成的分析图。"
+  short_description: "收集项目资料，严格调用可追溯母版生成建筑分析图"
+  default_prompt: "使用 $morse-architecture-analysis-diagrams，先收集任务书、区位场地资料和参考图，再生成可追溯的建筑分析图提示词。"
